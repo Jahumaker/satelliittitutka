@@ -1,0 +1,6 @@
+{
+  "blockedAt": "2026-12-05T09:12:10.073151+00:00",
+  "url": "https://celestrak.org/NORAD/elements/jsonDir.php",
+  "error": "<urlopen error timed out>",
+  "action": "Investigate before manually resuming. No automatic source retries."
+}
