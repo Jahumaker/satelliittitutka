@@ -35,6 +35,9 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Test updater without network requests
+        run: python scripts/test_update_orbits.py
+
       - name: Update orbital data
         id: orbits
         if: github.event_name != 'push'
@@ -61,6 +64,7 @@ jobs:
           cp index.html app.js styles.css radar-cas-20261124.js leaflet-local.css _site/
           touch _site/.nojekyll
           cp data/orbits.json _site/data/
+          if [ -f data/update-status.json ]; then cp data/update-status.json _site/data/; fi
 
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -119,5 +123,5 @@ jobs:
       - name: Report source error after publishing last good data
         if: steps.orbits.outcome == 'failure'
         run: |
-          echo "Source requests paused. Inspect data/update-blocked.json. Last good data was published."
+          echo "Source update failed or is cooling down. Inspect data/update-status.json and data/update-blocked.json. Last good data was published; publication is not a successful data refresh."
           exit 1

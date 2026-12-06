@@ -82,4 +82,28 @@
   </section>
   <footer><div class="status-row"><span id="data-status" role="status">Ladataan ratatietoja…</span><button type="button" id="refresh">Päivitä</button></div><p id="data-note">CelesTrak · SGP4-ratalaskenta · Ei paikannustelemetriaa. Valikoidut satelliittiryhmät, ei koko kiertorata.</p><p class="definitions">¹ Alisatelliittipiste enintään 1 500 km Helsingistä. ² Yli 10° Helsingin horisontin yläpuolella; ei näkyvyyslupaus. Ryhmäsuodatin rajaa taustakartan kohteet ja luvut; valitut näkyvät aina. Rata: −30 / +90 min.</p></footer>
 </main>
+<script>
+(function(){
+ var line=document.createElement('p');line.id='source-check-status';line.setAttribute('role','status');
+ document.querySelector('footer').appendChild(line);
+ function time(value){if(!value)return 'ei vielä onnistunutta tarkistusta';return new Date(value).toLocaleString('fi-FI',{timeZone:'Europe/Helsinki'});}
+ function check(){
+  var request=new XMLHttpRequest();request.open('GET','data/update-status.json?t='+Date.now(),true);request.timeout=15000;
+  request.onload=function(){
+   if(request.status!==200){line.textContent='Lähteen tarkistustietoa ei saatu. Katso ratatietojen hakuaika.';return;}
+   try{var state=JSON.parse(request.responseText);
+    var text='Lähde tarkistettu onnistuneesti: '+time(state.checkedAt)+'. ';
+    if(state.status==='updated')text+='Uusi aineisto ladattu: '+time(state.downloadedAt)+'.';
+    else if(state.status==='unchanged')text+='Lähteessä ei ollut uutta aineistoa; latausaika ennallaan.';
+    else if(state.status==='transient_error')text+='Viimeisin yritys '+time(state.lastAttemptAt)+' epäonnistui (tilapäinen yhteysvirhe). Uusi yritys aikaisintaan '+time(state.retryNotBefore)+', seuraavalla ajokerralla.';
+    else if(state.status==='blocked')text+='Lähdehaut keskeytetty virheen vuoksi. Selvitys vaaditaan.';
+    else text+='Viimeisimmän tarkistuksen lopputulosta ei ole vahvistettu.';
+    line.textContent=text;
+   }catch(e){line.textContent='Lähteen tarkistustieto on virheellinen.';}
+  };
+  request.onerror=request.ontimeout=function(){line.textContent='Lähteen tarkistustietoa ei voitu ladata. Katso ratatietojen hakuaika.';};request.send();
+ }
+ check();window.setInterval(check,900000);document.getElementById('refresh').addEventListener('click',check);
+})();
+</script>
 </body></html>
