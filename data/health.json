@@ -1,33 +1,33 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-21T12:16:25.858940+00:00",
+  "checked_at": "2026-12-21T16:58:17.935510+00:00",
   "scope": "Published data and GitHub update pipeline; not browser execution or CAS hardware.",
   "issues": [],
-  "publication_run_id": "50798398024",
-  "data_downloaded_at": "2026-12-21T07:20:40.444081+00:00",
-  "data_downloaded_at_age_hours": 4.93,
-  "source_checked_at": "2026-12-21T07:20:40.517004+00:00",
-  "source_checked_at_age_hours": 4.93,
+  "publication_run_id": "50851977782",
+  "data_downloaded_at": "2026-12-21T16:57:28.012725+00:00",
+  "data_downloaded_at_age_hours": 0.01,
+  "source_checked_at": "2026-12-21T16:57:28.091180+00:00",
+  "source_checked_at_age_hours": 0.01,
   "satellite_count": 16944,
   "source_status": "updated",
   "targets": {
     "59103": {
       "name": "ICEYE-X36",
-      "epoch": "2026-12-20T19:37:22.749024",
-      "epoch_age_hours": 16.65
+      "epoch": "2026-12-21T05:10:34.809888",
+      "epoch_age_hours": 11.8
     },
     "68762": {
       "name": "COSMOS 2612",
-      "epoch": "2026-12-20T14:51:52.725600",
-      "epoch_age_hours": 21.41
+      "epoch": "2026-12-21T05:11:41.868384",
+      "epoch_age_hours": 11.78
     }
   },
   "latest_update": {
-    "id": 50798398024,
+    "id": 50851977782,
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-21T12:15:16Z",
-    "url": "https://github.com/Jahumaker/satelliittitutka/actions/runs/50798398024"
+    "created_at": "2026-12-21T16:57:12Z",
+    "url": "https://github.com/Jahumaker/satelliittitutka/actions/runs/50851977782"
   },
   "status": "ok"
 }
