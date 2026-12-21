@@ -36,7 +36,9 @@ jobs:
           python-version: '3.12'
 
       - name: Test updater without network requests
-        run: python scripts/test_update_orbits.py
+        run: |
+          python scripts/test_update_orbits.py
+          python scripts/test_health.py
 
       - name: Update orbital data
         id: orbits
@@ -58,12 +60,16 @@ jobs:
 
       - uses: actions/configure-pages@v5
 
+      - name: Build small publication manifest from the actual catalogue
+        run: python scripts/check_health.py --build-manifest
+
       - name: Stage public site
         run: |
           mkdir -p _site/data
           cp index.html app.js styles.css radar-cas-20261124.js leaflet-local.css _site/
           touch _site/.nojekyll
           cp data/orbits.json _site/data/
+          cp data/health-manifest.json _site/data/
           if [ -f data/update-status.json ]; then cp data/update-status.json _site/data/; fi
 
       - uses: actions/upload-pages-artifact@v3
@@ -125,3 +131,6 @@ jobs:
         run: |
           echo "Source update failed or is cooling down. Inspect data/update-status.json and data/update-blocked.json. Last good data was published; publication is not a successful data refresh."
           exit 1
+
+      - name: Verify the published build and data health (no source requests)
+        run: python scripts/check_health.py --expected-run "$GITHUB_RUN_ID" --report /tmp/public-health.json

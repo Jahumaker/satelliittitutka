@@ -1,0 +1,64 @@
+name: Radar health (no AI)
+
+on:
+  workflow_run:
+    workflows: ['Update orbits and publish Pages']
+    types: [completed]
+  schedule:
+    - cron: '47 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: satellite-pages
+  cancel-in-progress: false
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test health checker without network
+        run: python scripts/test_health.py
+      - name: Read latest update run
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const result = await github.rest.actions.listWorkflowRuns({
+              owner: context.repo.owner, repo: context.repo.repo,
+              workflow_id: 'pages.yml', branch: 'main', per_page: 1
+            });
+            const r = result.data.workflow_runs[0];
+            if (!r) throw new Error('No update run found');
+            require('fs').writeFileSync('/tmp/latest-update.json', JSON.stringify({
+              id: r.id, status: r.status, conclusion: r.conclusion,
+              created_at: r.created_at, url: r.html_url
+            }));
+      - name: Check small public manifest (no CelesTrak request)
+        id: health
+        continue-on-error: true
+        run: python scripts/check_health.py --latest-run /tmp/latest-update.json
+      - name: Save compact report without starting another publication
+        if: always() && steps.health.outcome != 'skipped'
+        run: |
+          test -f data/health.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/health.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Record radar health [skip ci]"
+            git push origin HEAD:main
+          fi
+      - name: Mark unhealthy run for GitHub failure notifications
+        if: steps.health.outcome == 'failure'
+        run: |
+          echo '::error::Radar health check failed. See data/health.json and job summary. GitHub notification delivery depends on your Actions notification settings.'
+          exit 1
