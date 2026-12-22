@@ -1,25 +1,25 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-22T01:33:43.645784+00:00",
+  "checked_at": "2026-12-22T02:53:05.487897+00:00",
   "scope": "Published data and GitHub update pipeline; not browser execution or CAS hardware.",
   "issues": [],
   "publication_run_id": "50945591970",
   "data_downloaded_at": "2026-12-22T01:32:54.911257+00:00",
-  "data_downloaded_at_age_hours": 0.01,
+  "data_downloaded_at_age_hours": 1.34,
   "source_checked_at": "2026-12-22T01:32:54.990601+00:00",
-  "source_checked_at_age_hours": 0.01,
+  "source_checked_at_age_hours": 1.34,
   "satellite_count": 16943,
   "source_status": "updated",
   "targets": {
     "59103": {
       "name": "ICEYE-X36",
       "epoch": "2026-12-21T19:30:22.798368",
-      "epoch_age_hours": 6.06
+      "epoch_age_hours": 7.38
     },
     "68762": {
       "name": "COSMOS 2612",
       "epoch": "2026-12-21T14:44:54.579840",
-      "epoch_age_hours": 10.81
+      "epoch_age_hours": 12.14
     }
   },
   "latest_update": {
