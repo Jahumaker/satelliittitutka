@@ -1,54 +1,49 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-28T23:00:09.605683+00:00",
+  "checked_at": "2026-12-28T23:25:37.569116+00:00",
   "scope": "Published data and GitHub update pipeline; not browser execution or CAS hardware.",
   "issues": [
     {
-      "code": "data_downloaded_at",
-      "severity": "warning",
-      "detail": "14.7 hours old (target 8)."
-    },
-    {
-      "code": "source_checked_at",
-      "severity": "warning",
-      "detail": "14.7 hours old (target 8)."
-    },
-    {
       "code": "target_epoch_59103",
       "severity": "warning",
-      "detail": "25.0 hours old (target 24)."
+      "detail": "25.4 hours old (target 24)."
     },
     {
       "code": "target_epoch_68762",
       "severity": "warning",
-      "detail": "25.0 hours old (target 24)."
+      "detail": "25.4 hours old (target 24)."
+    },
+    {
+      "code": "update_run_failed",
+      "severity": "error",
+      "detail": "Latest update/publication run did not succeed. See latest_update.url."
     }
   ],
-  "publication_run_id": "52254990777",
-  "data_downloaded_at": "2026-12-28T08:16:27.942283+00:00",
-  "data_downloaded_at_age_hours": 14.73,
-  "source_checked_at": "2026-12-28T08:16:28.035063+00:00",
-  "source_checked_at_age_hours": 14.73,
-  "satellite_count": 16997,
+  "publication_run_id": "52407941248",
+  "data_downloaded_at": "2026-12-28T23:24:52.746278+00:00",
+  "data_downloaded_at_age_hours": 0.01,
+  "source_checked_at": "2026-12-28T23:24:52.819880+00:00",
+  "source_checked_at_age_hours": 0.01,
+  "satellite_count": 16993,
   "source_status": "updated",
   "targets": {
     "59103": {
       "name": "ICEYE-X36",
       "epoch": "2026-12-27T21:59:21.933312",
-      "epoch_age_hours": 25.01
+      "epoch_age_hours": 25.44
     },
     "68762": {
       "name": "COSMOS 2612",
       "epoch": "2026-12-27T22:00:43.191648",
-      "epoch_age_hours": 24.99
+      "epoch_age_hours": 25.42
     }
   },
   "latest_update": {
-    "id": 52254990777,
+    "id": 52407941248,
     "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-28T08:16:10Z",
-    "url": "https://github.com/Jahumaker/satelliittitutka/actions/runs/52254990777"
+    "conclusion": "failure",
+    "created_at": "2026-12-28T23:24:40Z",
+    "url": "https://github.com/Jahumaker/satelliittitutka/actions/runs/52407941248"
   },
-  "status": "warning"
+  "status": "error"
 }
