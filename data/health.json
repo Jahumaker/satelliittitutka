@@ -1,17 +1,27 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-28T23:25:37.569116+00:00",
+  "checked_at": "2026-12-29T07:41:26.722728+00:00",
   "scope": "Published data and GitHub update pipeline; not browser execution or CAS hardware.",
   "issues": [
     {
+      "code": "data_downloaded_at",
+      "severity": "warning",
+      "detail": "8.3 hours old (target 8)."
+    },
+    {
+      "code": "source_checked_at",
+      "severity": "warning",
+      "detail": "8.3 hours old (target 8)."
+    },
+    {
       "code": "target_epoch_59103",
       "severity": "warning",
-      "detail": "25.4 hours old (target 24)."
+      "detail": "33.7 hours old (target 24)."
     },
     {
       "code": "target_epoch_68762",
       "severity": "warning",
-      "detail": "25.4 hours old (target 24)."
+      "detail": "33.7 hours old (target 24)."
     },
     {
       "code": "update_run_failed",
@@ -21,21 +31,21 @@
   ],
   "publication_run_id": "52407941248",
   "data_downloaded_at": "2026-12-28T23:24:52.746278+00:00",
-  "data_downloaded_at_age_hours": 0.01,
+  "data_downloaded_at_age_hours": 8.28,
   "source_checked_at": "2026-12-28T23:24:52.819880+00:00",
-  "source_checked_at_age_hours": 0.01,
+  "source_checked_at_age_hours": 8.28,
   "satellite_count": 16993,
   "source_status": "updated",
   "targets": {
     "59103": {
       "name": "ICEYE-X36",
       "epoch": "2026-12-27T21:59:21.933312",
-      "epoch_age_hours": 25.44
+      "epoch_age_hours": 33.7
     },
     "68762": {
       "name": "COSMOS 2612",
       "epoch": "2026-12-27T22:00:43.191648",
-      "epoch_age_hours": 25.42
+      "epoch_age_hours": 33.68
     }
   },
   "latest_update": {
